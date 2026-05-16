@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "API Sync Guard",
+  "description": "app/api 하위 API 라우트 파일이 변경될 때 응답 타입 동기화, 클라이언트 함수 추가, 응답 구조 준수 여부를 자동 검사 및 반영합니다.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "app/api/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "변경된 API 라우트 파일을 읽고 아래 3가지를 수행해줘.\n\n1. **응답 형식 동기화**: API 핸들러의 응답 타입(Response body)이 변경되었으면 types/api.ts의 해당 타입 정의를 업데이트해. 타입이 없으면 새로 추가해.\n\n2. **클라이언트 함수 동기화**: 새로운 엔드포인트(새 route.ts 파일 또는 새 HTTP 메서드)가 추가되었으면 lib/api/client.ts에 대응하는 클라이언트 함수를 추가해. 함수명은 HTTP메서드 + 리소스명 형태(예: getRecommendation, postSchedule).\n\n3. **응답 구조 검증**: 모든 API 응답이 아래 표준 구조를 따르는지 확인해:\n```typescript\n{ success: boolean; data?: T; error?: string }\n```\nNextResponse.json() 호출부가 이 구조를 따르지 않으면 위반 위치를 알려주고 수정해.\n\n변경 사항이 없거나 모두 정상이면 \"API Sync: 동기화 완료 ✓\"만 출력해."
+  }
+}
